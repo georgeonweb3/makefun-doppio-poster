@@ -12,6 +12,12 @@ The poster went up on X from a public account with the caption the brief asks fo
 
 `POST.json` names the live X post. The entry is the post itself — the program below only hands its address to the gate.
 
+## The poster
+
+`POSTER.md` in this repo describes the poster's design: the headline, the
+summary card, the three fact chips, and why the layout reads in a second
+while scrolling. The poster file itself is `poster/doppio-poster.png`.
+
 ## Run it
 
 ```sh

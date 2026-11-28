@@ -10,7 +10,13 @@ const repoRoot = process.env.MAKEFUN_BOT_DIR ?? '/bot';
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 const raw = readFileSync(join(repoRoot, 'POST.json'), 'utf8');
-const post = JSON.parse(raw) as { url?: unknown };
+let post: { url?: unknown };
+try {
+  post = JSON.parse(raw) as { url?: unknown };
+} catch {
+  console.error('POST.json is not valid JSON');
+  process.exit(1);
+}
 
 if (typeof post.url !== 'string' || !post.url.startsWith('https://x.com/')) {
   console.error('POST.json does not name a public X post URL');
